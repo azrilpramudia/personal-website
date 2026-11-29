@@ -4,5 +4,5 @@
     "noEmit": true
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules"]
+  "exclude": ["dist", "node_modules", "src/content/posts/"]
 }
