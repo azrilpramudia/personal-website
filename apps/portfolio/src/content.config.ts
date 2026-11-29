@@ -23,7 +23,7 @@ const experience = defineCollection({
       .regex(/^(\d{4}-\d{2}|Present)$/)
       .default("Present"),
     location: z.string().optional(),
-    highlights: z.array(z.string()).min(1),
+    highlights: z.array(z.string()).default([]),
     tools: z.array(z.string()).default([]),
   }),
 });

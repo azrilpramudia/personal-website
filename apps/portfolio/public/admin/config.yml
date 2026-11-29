@@ -100,9 +100,10 @@ collections:
       - { name: location, label: Location, widget: string, required: false }
       - {
           name: highlights,
-          label: "Highlights (2-4, specific)",
+          label: "Highlights (optional, 2-4 specific)",
           widget: list,
-          min: 1,
+          required: false,
+          default: [],
         }
       - { name: tools, label: Tools, widget: list, required: false }
 
