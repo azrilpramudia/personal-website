@@ -11,9 +11,14 @@ const link =
   "rounded-sm text-right text-text-primary underline-offset-4 transition-colors duration-150 hover:text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 const github = new URL(site.social.github);
 const linkedin = new URL(site.social.linkedin);
+const emailComposeUrl = new URL("https://mail.google.com/mail/");
+emailComposeUrl.searchParams.set("view", "cm");
+emailComposeUrl.searchParams.set("fs", "1");
+emailComposeUrl.searchParams.set("to", site.email);
+emailComposeUrl.searchParams.set("su", "Hello from your portfolio");
 
 const channels = [
-  { label: "Email", text: site.email, href: `mailto:${site.email}?subject=Hello from your portfolio`, external: false },
+  { label: "Email", text: site.email, href: emailComposeUrl.toString(), external: true },
   { label: "GitHub", text: `${github.host}${github.pathname.replace(/\/$/, "")}`, href: site.social.github, external: true },
   { label: "LinkedIn", text: linkedin.pathname.replace(/^\/+|\/+$/g, ""), href: site.social.linkedin, external: true },
 ];
@@ -31,8 +36,10 @@ const channels = [
           I’m open to work and collaboration opportunities in these areas—feel free to reach out.
         </p>
         <a
-          href={`mailto:${site.email}?subject=Hello from your portfolio`}
+          href={emailComposeUrl.toString()}
           class="mt-10 inline-flex min-h-11 items-center gap-2 rounded-md bg-white px-5 text-sm font-medium text-black transition-colors duration-150 hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Email me
           <svg
