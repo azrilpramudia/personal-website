@@ -1,0 +1,16 @@
+{
+  "published": true,
+  "organization": "PT. Langgeng Cipta Solusi",
+  "role": "IoT Engineer Intern",
+  "type": "Internship",
+  "start": "2025-09",
+  "end": "2025-12",
+  "location": "Bandung, West Java, Indonesia",
+  "highlights": [
+    "Built backend services and RESTful APIs (Node.js, Express.js) to support IoT sensor data collection and ML-based prediction (XGBoost)",
+    "Implemented real-time data pipeline using MQTT and WebSocket, connecting IoT devices to backend server and live web dashboard",
+    "Designed end-to-end data flow: IoT devices → backend → ML processing → dashboard visualization",
+    "Developed embedded programs (C/C++) and configured environmental sensors to support data acquisition"
+  ],
+  "tools": []
+}
