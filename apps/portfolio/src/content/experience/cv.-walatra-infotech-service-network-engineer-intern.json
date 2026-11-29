@@ -1,0 +1,16 @@
+{
+  "published": true,
+  "organization": "CV. Walatra Infotech Service",
+  "role": "Network Engineer Intern",
+  "type": "Internship",
+  "start": "2021-03",
+  "end": "2021-05",
+  "location": "Bandung, West Java Indonesia",
+  "highlights": [
+    "Assisted in maintaining and configuring network infrastructure, focusing on MikroTik and Wireless Routers to ensure stable connectivity.",
+    "Managed and optimized local network services, including LAN setup, DHCP configuration, and IP address management.",
+    "​Gained practical experience in network protocols such as TCP/IP, DNS, HTTP/HTTPS, and Domain Name Systems to support ISP-level operations.",
+    "Performed remote system administration tasks using SSH Clients, Remote Desktop, and other Remote Access tools for efficient troubleshooting."
+  ],
+  "tools": []
+}
