@@ -1,6 +1,11 @@
 <div class="cat-loader" data-cat-loader hidden role="status" aria-live="polite">
   <div class="cat-loader__content">
-    <div class="cat-loader__sprite" aria-hidden="true"></div>
+    <div class="cat-loader__sprite" aria-hidden="true">
+      <span class="cat-loader__frame cat-loader__frame--1"></span>
+      <span class="cat-loader__frame cat-loader__frame--2"></span>
+      <span class="cat-loader__frame cat-loader__frame--3"></span>
+      <span class="cat-loader__frame cat-loader__frame--4"></span>
+    </div>
     <span class="cat-loader__progress" data-cat-progress aria-hidden="true">0%</span>
     <p>Menyiapkan portfolio...</p>
   </div>
@@ -85,13 +90,39 @@
   }
 
   .cat-loader__sprite {
+    position: relative;
     width: 160px;
     height: 160px;
-    background-image: url("/cat-blink-sprite.png");
+  }
+
+  .cat-loader__frame {
+    position: absolute;
+    inset: 0;
+    background-image: url("/cat-blink-sprite-aligned.png");
     background-repeat: no-repeat;
     background-size: 400% 100%;
     image-rendering: pixelated;
-    animation: cat-blink 900ms steps(4, end) infinite;
+    animation: cat-frame 900ms steps(1, end) infinite;
+    opacity: 0;
+  }
+
+  .cat-loader__frame--1 {
+    background-position: 0 0;
+  }
+
+  .cat-loader__frame--2 {
+    background-position: 33.333% 0;
+    animation-delay: -225ms;
+  }
+
+  .cat-loader__frame--3 {
+    background-position: 66.667% 0;
+    animation-delay: -450ms;
+  }
+
+  .cat-loader__frame--4 {
+    background-position: 100% 0;
+    animation-delay: -675ms;
   }
 
   .cat-loader__progress {
@@ -109,19 +140,21 @@
     font-size: 0.8rem;
   }
 
-  @keyframes cat-blink {
-    from {
-      background-position: 0 0;
+  @keyframes cat-frame {
+    0%,
+    24.999% {
+      opacity: 1;
     }
 
-    to {
-      background-position: 100% 0;
+    25%,
+    100% {
+      opacity: 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .cat-loader,
-    .cat-loader__sprite {
+    .cat-loader__frame {
       animation: none;
       transition: none;
     }

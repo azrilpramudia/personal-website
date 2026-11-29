@@ -13,35 +13,38 @@ const items = (await getCollection("experience", ({ data }) => data.published ||
     items.length === 0 ? (
       <p class="text-text-secondary">Experience entries are being prepared.</p>
     ) : (
-      <ol class="divide-y divide-border border-y border-border">
+      <ol class="divide-y divide-border">
         {items.map((e) => (
-          <li class="py-8">
-            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <h3 class="text-lg font-medium">
-                {e.role} <span class="text-text-secondary">· {e.organization}</span>
-              </h3>
-              <p class="shrink-0 font-mono text-xs text-text-muted">
-                <time datetime={e.start}>{formatMonth(e.start)}</time>
-                {" – "}
-                {e.end === "Present" ? "Present" : <time datetime={e.end}>{formatMonth(e.end)}</time>}
-              </p>
-            </div>
-
-            <p class="mt-1 text-sm text-text-muted">
-              {e.type}{e.location && ` · ${e.location}`}
+          <li class="grid items-start gap-3 py-8 first:pt-0.5 last:pb-0 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6">
+            <p class="font-mono text-xs text-text-muted">
+              <time datetime={e.start}>{formatMonth(e.start)}</time>
+              {" – "}
+              {e.end === "Present" ? "Present" : <time datetime={e.end}>{formatMonth(e.end)}</time>}
             </p>
 
-            <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-text-secondary marker:text-text-muted">
-              {e.highlights.map((h) => <li>{h}</li>)}
-            </ul>
+            <div>
+              <h3 class="text-xl font-medium leading-tight">{e.role}</h3>
+              <p class="mt-2 text-sm text-text-muted">
+                {e.organization} · {e.type}
+              </p>
 
-            {e.tools && e.tools.length > 0 && (
-              <p class="mt-4 font-mono text-xs text-text-muted">{e.tools.join(" · ")}</p>
-            )}
+              <ul class="mt-5 space-y-2 text-sm leading-6 text-text-secondary">
+                {e.highlights.map((h) => (
+                  <li class="flex gap-3">
+                    <span aria-hidden="true" class="shrink-0 text-text-muted">—</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
 
-            {!e.published && (
-              <p class="mt-4 text-xs text-warning">Draft: not shown in production</p>
-            )}
+              {e.tools && e.tools.length > 0 && (
+                <p class="mt-4 font-mono text-xs text-text-muted">{e.tools.join(" · ")}</p>
+              )}
+
+              {!e.published && (
+                <p class="mt-4 text-xs text-warning">Draft: not shown in production</p>
+              )}
+            </div>
           </li>
         ))}
       </ol>
